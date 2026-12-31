@@ -1,0 +1,75 @@
+.mast { min-height: 90px; }
+.dock h1 span { color: var(--red); }
+.scene { position: relative; }
+.hero figcaption {
+  position: static;
+  background: none;
+  padding: 8px var(--gutter) 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+}
+@media (min-width: 850px) {
+  .hero figure { display: grid; grid-template-rows: 1fr auto; }
+  .hero figcaption { padding: 8px 0; }
+}
+
+/* The range owns keyboard and assistive input, not the pointer hit area. */
+#compare { pointer-events: none; }
+.reveal {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.reveal img { pointer-events: none; }
+.reveal:has(input:not([hidden])) { cursor: ew-resize; }
+.reveal:has(input:not([hidden]))::after { content: none; }
+.reveal::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  z-index: 1;
+  transform: translateX(-1px);
+  border-left: 2px solid white;
+  pointer-events: none;
+}
+.handle {
+  inset: 55% auto auto clamp(24px, var(--split), 100% - 24px);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 2px 12px #16213055;
+  text-align: center;
+  font: bold 28px/48px Arial, sans-serif;
+  cursor: grab;
+  touch-action: none;
+}
+.reveal.dragging, .dragging .handle { cursor: grabbing; }
+.dragging .handle, .reveal:focus-within .handle {
+  color: var(--ink);
+  box-shadow: 0 0 0 4px #16213042, 0 3px 14px #16213066;
+}
+.dragging .handle { color: white; background: var(--ink); }
+
+.estimate ol { list-style: none; padding: 0; }
+.estimate li { position: relative; padding-left: 1.75em; }
+.estimate li::before {
+  content: '';
+  position: absolute;
+  top: .38em;
+  left: .15em;
+  width: .36em;
+  height: .69em;
+  border: solid var(--red);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+#quiz .button { background: var(--red); }
+#quiz .button:hover { background: #cc161e; }
+#quiz .permission { font-size: 15px; line-height: 1.45; font-weight: 400; }
+.faq h2 { max-width: 390px; }
